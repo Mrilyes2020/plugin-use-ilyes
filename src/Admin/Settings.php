@@ -958,7 +958,6 @@ final class Settings {
 			'learning_area_mode' => $learning_mode,
 			'sidebar'            => !empty($value['sidebar']),
 			'inherit_rl_colors'  => !empty($value['inherit_rl_colors']),
-			'schedule_posts'     => !empty($value['schedule_posts']),
 		];
 	}
 

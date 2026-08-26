@@ -142,6 +142,10 @@ final class Activator {
 		// إنشاء جداول نظام النقاط والمتصدرين وتتبع المشاهدة (v1.4.0)
 		self::create_gamification_tables();
 
+		// إنشاء جداول المنشورات المجدولة والتفاعلات المستقلة (v1.4.1)
+		Repositories\ScheduledPostRepository::create_table();
+		Repositories\ReactionRepository::create_table();
+
 		update_option('use_ilyes_db_version', USE_ILYES_DB_VERSION);
 	}
 

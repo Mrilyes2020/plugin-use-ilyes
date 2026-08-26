@@ -1,0 +1,107 @@
+﻿/**
+ * Use Ilyes - Activity Reactions CSS
+ */
+.use-ilyes-reactions-container {
+	display: inline-block;
+	position: relative;
+	margin: 6px 0;
+	font-family: inherit;
+}
+
+.use-ilyes-reaction-trigger-wrap {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+}
+
+.use-ilyes-reaction-btn {
+	background: transparent;
+	border: 1px solid #e2e8f0;
+	border-radius: 20px;
+	padding: 5px 12px;
+	font-size: 13px;
+	color: #475569;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	transition: all 0.2s ease;
+}
+
+.use-ilyes-reaction-btn:hover {
+	background: #f8fafc;
+	border-color: #cbd5e1;
+	color: #1e293b;
+}
+
+.use-ilyes-reaction-btn.has-reacted {
+	background: #eff6ff;
+	border-color: #93c5fd;
+	color: #2563eb;
+	font-weight: 600;
+}
+
+.use-ilyes-reaction-btn .reaction-total-badge {
+	background: #e2e8f0;
+	color: #334155;
+	font-size: 11px;
+	padding: 1px 6px;
+	border-radius: 10px;
+	margin-inline-start: 4px;
+}
+
+.use-ilyes-reaction-btn.has-reacted .reaction-total-badge {
+	background: #dbeafe;
+	color: #1d4ed8;
+}
+
+.use-ilyes-reaction-popup {
+	display: none;
+	position: absolute;
+	bottom: 100%;
+	left: 0;
+	margin-bottom: 8px;
+	background: #ffffff;
+	border-radius: 30px;
+	padding: 4px 8px;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+	border: 1px solid #e2e8f0;
+	z-index: 1000;
+	white-space: nowrap;
+	animation: useIlyesPopIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.use-ilyes-reaction-trigger-wrap:hover .use-ilyes-reaction-popup {
+	display: flex;
+	gap: 4px;
+}
+
+.use-ilyes-reaction-option {
+	background: none;
+	border: none;
+	font-size: 20px;
+	cursor: pointer;
+	padding: 4px;
+	border-radius: 50%;
+	line-height: 1;
+	transition: transform 0.15s ease;
+}
+
+.use-ilyes-reaction-option:hover {
+	transform: scale(1.35);
+}
+
+.use-ilyes-reaction-option.active {
+	background: #eff6ff;
+}
+
+@keyframes useIlyesPopIn {
+	from {
+		opacity: 0;
+		transform: translateY(10px) scale(0.9);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}

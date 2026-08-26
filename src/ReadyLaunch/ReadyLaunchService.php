@@ -18,10 +18,7 @@ final class ReadyLaunchService {
 	 * تسجيل وتهيئة الخدمة وجميع مكوناتها الفرعية.
 	 */
 	public function register(): void {
-		// 1. تفعيل الميزات المدفوعة المتاحة (مثل المنشورات المجدولة)
-		(new PlatformUnlocks())->register();
-
-		// 2. إذا لم يكن نظام ReadyLaunch لـ Tutor مفعلاً، نتوقف هنا
+		// إذا لم يكن نظام ReadyLaunch لـ Tutor مفعلاً، نتوقف هنا
 		if (!Config::is_enabled()) {
 			return;
 		}

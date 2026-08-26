@@ -168,6 +168,8 @@ final class Plugin {
 		(new Services\SecurityAuditService())->register();
 		(new Services\LeaderboardService())->register();
 		(new Services\WatchTimeService())->register();
+		(new Services\ScheduledPostsService())->register();
+		(new Services\ActivityReactionsService())->register();
 		(new ReadyLaunch\ReadyLaunchService())->register();
 		(new Navigation\NavigationService())->register();
 		(new Auth\CustomLoginService())->register();

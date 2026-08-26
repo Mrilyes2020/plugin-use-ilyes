@@ -34,7 +34,6 @@ final class Config {
 			'learning_area_mode' => 'theme', // 'theme' (تنسيق بدون استيلاء) أو 'takeover' (استيلاء كامل)
 			'sidebar'            => true,
 			'inherit_rl_colors'  => true,
-			'schedule_posts'     => true,     // تفعيل ميزة المنشورات المجدولة في BuddyBoss
 		];
 	}
 

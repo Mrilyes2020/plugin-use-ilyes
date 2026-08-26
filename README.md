@@ -1,15 +1,15 @@
 # 🚀 Use Ilyes — The Ultimate Open-Source LMS & Social Learning Engine
 
 > **All-in-One Enterprise E-Learning & Community Extension for WordPress.**
-> Supercharges **Tutor LMS (Free)** & **BuddyBoss Platform (Free)** with Pro-grade features, ReadyLaunch Theme Integration, App-Style Navigation, and Custom Split-Screen Auth — completely open-source under **GPL-2.0-or-later**.
+> Enhances **Tutor LMS** & **BuddyBoss Platform** with independent community tools, ReadyLaunch Theme Integration, App-Style Navigation, and Custom Split-Screen Auth — completely open-source under **GPL-2.0-or-later**.
 
 ---
 
 ## 📖 نظرة عامة (Overview)
 
-إضافة **Use Ilyes** هي إضافة ووردبريس معمارية مفتوحة المصدر، صُممت لتوفير تجربة تعليمية ومجتمعية متكاملة ومتقدمة بدون الحاجة للاشتراكات السنوية الباهظة أو الإضافات المدفوعة. 
+إضافة **Use Ilyes** هي إضافة ووردبريس معمارية مفتوحة المصدر، صُممت لتوفير تجربة تعليمية ومجتمعية متكاملة ومتقدمة.
 
-تدمج الإضافة بين **Tutor LMS** و **BuddyBoss Platform** مع قوالب **ReadyLaunch** الحديثة، وأشرطة تنقل بنمط تطبيقات الهواتف الذكية، وشاشة مصادقة منقسمة، ونظام حماية ومكافحة قرصنة متطور.
+تدمج الإضافة بين **Tutor LMS** و **BuddyBoss Platform** مع قوالب **ReadyLaunch** الحديثة، وأشرطة تنقل بنمط تطبيقات الهواتف الذكية، وشاشة مصادقة منقسمة، ونظام حماية ومكافحة قرصنة متطور، وأدوات مجتمعية مستقلة مبنية بالكامل من الصفر.
 
 ---
 
@@ -19,7 +19,7 @@
 - **أرشيف الدورات التدريبية (`/courses/`)**: شبكة كروت متجاوبة مع `lms.css`، فلاتر بحث وتصنيفات، وتبديل فوري بين العرض الشبكي والقائمة (Grid / List).
 - **صفحة الدورة المفردة (`single-course`)**: بانر علوي فخم (Hero Banner)، أكورديون للمنهج والدروس، تفاصيل المدرسين من BuddyPress، وصندوق تسجيل وشراء تفاعلي.
 - **لوحة التحكم الموحدة (`dashboard`)**: إدماج لوحة تحكم الطالب والمدرس في واجهة ReadyLaunch المتناسقة.
-- **فتح ميزات BuddyBoss Launch**: تفعيل ميزة جدولة المنشورات (Scheduled Posts) والتفاعلات (Reactions) مجاناً.
+- **وراثة ألوان الهوية**: تناسق ألوان كامل مع هوية المنصة والوضع الليلي (Dark Mode).
 
 ### 2. 📱 أشرطة التنقل المتقدمة (App-Style Navigation)
 - **الشريط الجانبي الذكي (Collapsible Side Panel)**:
@@ -85,10 +85,15 @@ use-ilyes/
 │   │   ├── TemplateRouter.php          # موجه القوالب داخل حلقة ReadyLaunch
 │   │   ├── Assets.php                  # إدارة lms.css ومتغيرات الألوان
 │   │   ├── Sidebar.php & DashboardBridge.php
-│   │   ├── PlatformUnlocks.php         # فتح ميزات BuddyBoss المدفوعة
 │   │   └── ReadyLaunchService.php
 │   ├── Repositories/                   # طبقة قواعد البيانات والاستعلامات الآمنة
-│   └── Services/                       # الخدمات المستقلة (الشهادات، الواجبات، الأمان، البث)
+│   │   ├── ScheduledPostRepository.php # جدول إدارة المنشورات المجدولة المستقل
+│   │   ├── ReactionRepository.php      # جدول إدارة التفاعلات المستقل
+│   │   └── ...
+│   └── Services/                       # الخدمات المستقلة (الجدولة، التفاعلات، الشهادات، الأمان)
+│       ├── ScheduledPostsService.php   # خدمة جدولة المنشورات عبر WP-Cron
+│       ├── ActivityReactionsService.php # خدمة التفاعلات عبر REST API
+│       └── ...
 ├── templates/                          # قوالب العرض الأمامية القابلة للتجاوز من القالب
 │   ├── auth/                           # قوالب الشاشة المنقسمة
 │   ├── navigation/                     # قوالب أشرطة التنقل

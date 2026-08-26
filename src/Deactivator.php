@@ -27,6 +27,7 @@ final class Deactivator {
 		$cron_hooks = [
 			'use_ilyes_sync_meetings',
 			'use_ilyes_cleanup_expired_tokens',
+			'use_ilyes_cron_publish_scheduled_posts',
 		];
 
 		foreach ($cron_hooks as $hook) {
