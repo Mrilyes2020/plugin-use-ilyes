@@ -1,0 +1,549 @@
+/**
+ * أنماط الشهادات — الصفحة القابلة للطباعة، نموذج التحقق، وبطاقات شهادات الطالب.
+ *
+ * نُقلت هنا من <style> المضمّن وخصائص style="" في القوالب الثلاثة (v1.5.0)
+ * ليصبح تصميم الشهادة قابلاً للتخصيص من قالب الموقع بلا تعديل PHP.
+ *
+ * الصفحة القابلة للطباعة مستند HTML مستقل يُبنى على init بلا wp_head()،
+ * فتربطه بـ <link> مباشرة لا بـ wp_enqueue_style.
+ *
+ * @package UseIlyes
+ * @since   1.5.0
+ */
+
+/* ==========================================================================
+   1. الصفحة القابلة للطباعة (مستند مستقل)
+   ========================================================================== */
+
+.use-ilyes-certificate-page * {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+.use-ilyes-certificate-page {
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	background-color: #f1f5f9;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	padding: 20px;
+}
+
+.use-ilyes-certificate-page .action-bar {
+	margin-bottom: 20px;
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.use-ilyes-certificate-page .btn {
+	background-color: #0f172a;
+	color: #ffffff;
+	border: none;
+	padding: 10px 18px;
+	border-radius: 6px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: none;
+	transition: background-color 0.2s;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.use-ilyes-certificate-page .btn:hover {
+	background-color: #334155;
+}
+
+.use-ilyes-certificate-page .btn-print {
+	background-color: #2563eb;
+}
+
+.use-ilyes-certificate-page .btn-print:hover {
+	background-color: #1d4ed8;
+}
+
+.use-ilyes-certificate-page .style-selector {
+	display: flex;
+	gap: 6px;
+	background: #e2e8f0;
+	padding: 4px;
+	border-radius: 8px;
+}
+
+.use-ilyes-certificate-page .style-selector a {
+	padding: 6px 12px;
+	font-size: 12px;
+	text-decoration: none;
+	color: #475569;
+	border-radius: 6px;
+	font-weight: 600;
+}
+
+.use-ilyes-certificate-page .style-selector a.active {
+	background: #ffffff;
+	color: #0f172a;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* --- الحاوية --- */
+
+.certificate-container {
+	width: 900px;
+	max-width: 100%;
+	height: 630px;
+	background: #ffffff;
+	padding: 40px;
+	text-align: center;
+	position: relative;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	border-radius: 4px;
+}
+
+/* --- النمط: كلاسيكي --- */
+
+.cert-style-classic {
+	border: 12px solid #1e293b;
+	border-image: linear-gradient(to right, #0f172a, #2563eb, #0f172a) 12;
+}
+
+.cert-style-classic .cert-inner-border {
+	border: 2px dashed #cbd5e1;
+	height: 100%;
+	padding: 30px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.cert-style-classic .cert-header h1 {
+	font-size: 36px;
+	color: #0f172a;
+	letter-spacing: 2px;
+	margin-bottom: 8px;
+}
+
+.cert-style-classic .cert-recipient h2 {
+	font-size: 34px;
+	color: #2563eb;
+	margin: 8px 0;
+}
+
+/* --- النمط: عصري --- */
+
+.cert-style-modern {
+	border: 10px solid #6366f1;
+	background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+	border-radius: 16px;
+}
+
+.cert-style-modern .cert-inner-border {
+	border: 1px solid #e0e7ff;
+	height: 100%;
+	padding: 30px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	border-radius: 8px;
+}
+
+.cert-style-modern .cert-header h1 {
+	font-size: 38px;
+	background: linear-gradient(135deg, #4f46e5, #7c3aed);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	margin-bottom: 8px;
+	font-weight: 800;
+}
+
+.cert-style-modern .cert-recipient h2 {
+	font-size: 36px;
+	color: #4f46e5;
+	margin: 8px 0;
+	font-weight: 700;
+}
+
+/* --- النمط: ملكي ذهبي --- */
+
+.cert-style-elegant {
+	border: 14px solid #b45309;
+	border-image: linear-gradient(45deg, #78350f, #d97706, #fef3c7, #d97706, #78350f) 14;
+	background: #fafaf9;
+}
+
+.cert-style-elegant .cert-inner-border {
+	border: 2px solid #d97706;
+	height: 100%;
+	padding: 30px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.cert-style-elegant .cert-header h1 {
+	font-size: 40px;
+	color: #78350f;
+	font-family: 'Times New Roman', Georgia, serif;
+	letter-spacing: 3px;
+	margin-bottom: 8px;
+}
+
+.cert-style-elegant .cert-recipient h2 {
+	font-size: 38px;
+	color: #b45309;
+	font-family: 'Times New Roman', Georgia, serif;
+	margin: 8px 0;
+}
+
+/* --- عناصر مشتركة --- */
+
+.cert-header p {
+	color: #64748b;
+	font-size: 16px;
+	font-weight: 500;
+}
+
+.cert-recipient p {
+	font-size: 15px;
+	color: #64748b;
+}
+
+.cert-body {
+	font-size: 16px;
+	color: #334155;
+	line-height: 1.6;
+	max-width: 650px;
+	margin: 0 auto;
+}
+
+.cert-body strong {
+	color: #0f172a;
+	font-size: 18px;
+}
+
+.cert-footer {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	margin-top: 30px;
+	padding-top: 15px;
+	border-top: 1px solid #e2e8f0;
+}
+
+.cert-signature {
+	text-align: center;
+	width: 200px;
+}
+
+.signature-line {
+	border-bottom: 2px solid #0f172a;
+	margin-bottom: 6px;
+	height: 30px;
+}
+
+.cert-signature p {
+	font-size: 13px;
+	color: #64748b;
+	font-weight: 600;
+}
+
+.cert-meta {
+	text-align: right;
+	font-size: 13px;
+	color: #64748b;
+}
+
+[dir="rtl"] .cert-meta {
+	text-align: left;
+}
+
+.cert-badge {
+	position: absolute;
+	bottom: 15px;
+	left: 50%;
+	transform: translateX(-50%);
+	background: #f8fafc;
+	border: 1px solid #cbd5e1;
+	padding: 4px 12px;
+	border-radius: 20px;
+	font-size: 12px;
+	color: #475569;
+	font-family: monospace;
+}
+
+@media print {
+	.use-ilyes-certificate-page {
+		background: none;
+		padding: 0;
+	}
+
+	.use-ilyes-certificate-page .action-bar {
+		display: none;
+	}
+
+	.certificate-container {
+		box-shadow: none;
+		width: 100%;
+		height: 100vh;
+	}
+}
+
+/* ==========================================================================
+   2. نموذج التحقق العام  [use_ilyes_verify_certificate]
+   ========================================================================== */
+
+.use-ilyes-verification-wrap {
+	max-width: 650px;
+	margin: 30px auto;
+	padding: 30px;
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+	text-align: center;
+}
+
+.use-ilyes-verification-wrap .use-ilyes-verify-icon {
+	font-size: 48px;
+	width: 48px;
+	height: 48px;
+	color: #2563eb;
+	margin-bottom: 15px;
+}
+
+.use-ilyes-verification-wrap h2 {
+	margin-bottom: 10px;
+	color: #0f172a;
+}
+
+.use-ilyes-verification-wrap .description {
+	margin-bottom: 25px;
+	color: #64748b;
+	font-size: 0.95rem;
+}
+
+.use-ilyes-verify-form {
+	display: flex;
+	gap: 10px;
+	justify-content: center;
+	margin-bottom: 25px;
+	flex-wrap: wrap;
+}
+
+.use-ilyes-verify-form input[type="text"] {
+	padding: 10px 15px;
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+	width: 65%;
+	min-width: 220px;
+	font-size: 1rem;
+	text-align: center;
+}
+
+.use-ilyes-verify-form button {
+	padding: 10px 24px;
+	background: #2563eb;
+	border: none;
+	border-radius: 6px;
+	color: #fff;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+/* --- نتيجة: صحيحة --- */
+
+.use-ilyes-result-success {
+	background: #f0fdf4;
+	border: 1px solid #bbf7d0;
+	border-radius: 8px;
+	padding: 20px;
+	text-align: right;
+	color: #166534;
+}
+
+[dir="ltr"] .use-ilyes-result-success,
+[dir="ltr"] .use-ilyes-result-revoked {
+	text-align: left;
+}
+
+.use-ilyes-result-success .use-ilyes-result-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 12px;
+	color: #15803d;
+	font-weight: 700;
+	font-size: 1.1rem;
+}
+
+.use-ilyes-result-success p,
+.use-ilyes-result-revoked p {
+	margin-bottom: 6px;
+}
+
+.use-ilyes-result-success .use-ilyes-view-link {
+	display: inline-block;
+	background: #16a34a;
+	color: #fff;
+	padding: 8px 18px;
+	border-radius: 6px;
+	text-decoration: none;
+	font-size: 0.9rem;
+	font-weight: 600;
+	margin-top: 9px;
+}
+
+/* --- نتيجة: مسحوبة --- */
+
+.use-ilyes-result-revoked {
+	background: #fffbeb;
+	border: 1px solid #fde68a;
+	border-radius: 8px;
+	padding: 20px;
+	text-align: right;
+	color: #92400e;
+}
+
+.use-ilyes-result-revoked .use-ilyes-result-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 12px;
+	color: #b45309;
+	font-weight: 700;
+	font-size: 1.1rem;
+}
+
+/* --- نتيجة: غير موجودة / محجوبة --- */
+
+.use-ilyes-result-error {
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	border-radius: 8px;
+	padding: 20px;
+	color: #991b1b;
+}
+
+.use-ilyes-result-error .dashicons {
+	font-size: 24px;
+	color: #dc2626;
+}
+
+.use-ilyes-result-error p {
+	margin-top: 8px;
+	font-weight: 600;
+}
+
+/* ==========================================================================
+   3. بطاقات شهادات الطالب  [use_ilyes_my_certificates]
+   ========================================================================== */
+
+.use-ilyes-certificates-tab .tutor-dashboard-inline-links {
+	margin-bottom: 20px;
+}
+
+.use-ilyes-certificates-tab .tutor-empty-state {
+	text-align: center;
+	padding: 40px;
+	background: #ffffff;
+	border-radius: 8px;
+	border: 1px solid #e2e8f0;
+}
+
+.use-ilyes-certificates-tab .tutor-empty-state .dashicons {
+	font-size: 48px;
+	width: 48px;
+	height: 48px;
+	color: #94a3b8;
+	margin-bottom: 12px;
+}
+
+.use-ilyes-certificates-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 20px;
+}
+
+.use-ilyes-cert-card {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	padding: 20px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.use-ilyes-cert-card.is-revoked {
+	background: #fafafa;
+	border-color: #e5e5e5;
+	opacity: 0.75;
+}
+
+.use-ilyes-cert-card-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.use-ilyes-cert-card-head .dashicons {
+	font-size: 28px;
+	width: 28px;
+	height: 28px;
+	color: #2563eb;
+	flex-shrink: 0;
+}
+
+.use-ilyes-cert-card.is-revoked .use-ilyes-cert-card-head .dashicons {
+	color: #a3a3a3;
+}
+
+.use-ilyes-cert-card-head h4 {
+	margin: 0;
+	font-size: 1.1rem;
+	color: #0f172a;
+}
+
+.use-ilyes-cert-meta {
+	font-size: 0.85rem;
+	color: #64748b;
+	margin-bottom: 8px;
+}
+
+.use-ilyes-cert-meta code {
+	background: #f1f5f9;
+	padding: 2px 6px;
+	border-radius: 4px;
+}
+
+.use-ilyes-cert-actions {
+	display: flex;
+	gap: 10px;
+	margin-top: 16px;
+}
+
+.use-ilyes-cert-actions .tutor-btn {
+	display: inline-block;
+	padding: 8px 16px;
+	text-decoration: none;
+}
+
+.use-ilyes-cert-revoked-badge {
+	display: inline-block;
+	background: #fef3c7;
+	color: #92400e;
+	border: 1px solid #fde68a;
+	padding: 3px 10px;
+	border-radius: 12px;
+	font-size: 0.75rem;
+	font-weight: 600;
+}

@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "use-ilyes/zoom-meeting",
+	"version": "1.0.0",
+	"title": "Use Ilyes Zoom Meeting",
+	"category": "widgets",
+	"icon": "video-alt3",
+	"description": "إدراج بطاقة اجتماع Zoom المباشر في المحتوى.",
+	"textdomain": "use-ilyes",
+	"attributes": {
+		"meetingId": {
+			"type": "number",
+			"default": 0
+		},
+		"showCountdown": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": ["wide", "full"]
+	},
+	"editorScript": "use-ilyes-zoom-meeting-block",
+	"editorStyle": "use-ilyes-admin-css",
+	"style": "use-ilyes-frontend"
+}

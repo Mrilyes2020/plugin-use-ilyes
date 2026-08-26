@@ -1,0 +1,42 @@
+/**
+ * Use Ilyes — RTL Overrides
+ *
+ * @package UseIlyes
+ * @since   1.0.0
+ */
+
+/* ===== General RTL ===== */
+.use-ilyes-wrap {
+	direction: rtl;
+	text-align: right;
+}
+
+/* ===== Form Table ===== */
+.use-ilyes-wrap .form-table th {
+	text-align: right;
+	padding-right: 10px;
+	padding-left: 0;
+}
+
+/* ===== Connection Result ===== */
+.use-ilyes-connection-result {
+	margin-right: 0;
+	margin-left: 10px;
+}
+
+/* ===== Masked Input ===== */
+.use-ilyes-masked-field input[type="password"] {
+	padding-left: 12px;
+	padding-right: 40px;
+}
+
+.use-ilyes-toggle-visibility {
+	right: auto;
+	left: 8px;
+}
+
+/* ===== Spinner ===== */
+.use-ilyes-spinner {
+	margin-left: 0;
+	margin-right: 8px;
+}

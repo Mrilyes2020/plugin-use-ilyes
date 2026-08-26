@@ -1,0 +1,11 @@
+.git
+.github
+tests
+phpunit.xml
+phpcs.xml
+phpcs.xml.dist
+composer.lock
+.editorconfig
+.gitignore
+.distignore
+*.log

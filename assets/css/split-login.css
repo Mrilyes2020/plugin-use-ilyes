@@ -1,0 +1,463 @@
+/**
+ * Custom Split-Screen Login & Registration Stylesheet.
+ *
+ * @package UseIlyes
+ * @since   1.4.0
+ */
+
+:root {
+	--ui-login-brand: #0071e3;
+	--ui-login-brand-hover: #0077ed;
+	--ui-login-bg: #f5f5f7;
+	--ui-login-card-bg: #ffffff;
+	--ui-login-border: #e5e5ea;
+	--ui-login-text: #1d1d1f;
+	--ui-login-text-muted: #6e6e73;
+	--ui-login-input-bg: #f5f5f7;
+	--ui-login-radius: 16px;
+	--ui-login-btn-radius: 10px;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body.use-ilyes-split-login-body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	background-color: var(--ui-login-bg);
+	color: var(--ui-login-text);
+	min-height: 100vh;
+	margin: 0;
+	padding: 0;
+	line-height: 1.5;
+}
+
+.use-ilyes-split-wrapper {
+	display: flex;
+	min-height: 100vh;
+	width: 100%;
+}
+
+/* ==========================================================================
+   1. Media & Brand Side (50% Desktop)
+   ========================================================================== */
+
+.use-ilyes-split-media {
+	flex: 1;
+	position: relative;
+	background-color: #0c0c0d;
+	background-size: cover;
+	background-position: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 60px 48px;
+	color: #ffffff;
+	overflow: hidden;
+}
+
+.use-ilyes-split-media-overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(135deg, rgba(0, 113, 227, 0.85) 0%, rgba(12, 12, 13, 0.92) 100%);
+	backdrop-filter: blur(2px);
+	z-index: 1;
+}
+
+.use-ilyes-split-media-content {
+	position: relative;
+	z-index: 2;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.use-ilyes-media-logo img {
+	max-height: 48px;
+	width: auto;
+}
+
+.use-ilyes-media-logo h2 {
+	color: #ffffff;
+	font-size: 28px;
+	font-weight: 800;
+	letter-spacing: -0.5px;
+}
+
+.use-ilyes-media-text {
+	max-width: 520px;
+	margin: 40px 0;
+}
+
+.use-ilyes-media-headline {
+	font-size: 38px;
+	font-weight: 800;
+	line-height: 1.25;
+	margin-bottom: 16px;
+	color: #ffffff;
+}
+
+.use-ilyes-media-desc {
+	font-size: 16px;
+	color: rgba(255, 255, 255, 0.85);
+	line-height: 1.6;
+	margin-bottom: 32px;
+}
+
+.use-ilyes-media-features {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.use-ilyes-feature-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	background: rgba(255, 255, 255, 0.12);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	padding: 10px 18px;
+	border-radius: 12px;
+	font-size: 14px;
+	font-weight: 500;
+	width: fit-content;
+	backdrop-filter: blur(10px);
+}
+
+.use-ilyes-feature-pill .dashicons {
+	color: #60a5fa;
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+}
+
+.use-ilyes-media-footer {
+	font-size: 13px;
+	color: rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================================================
+   2. Auth Forms Side (50% Desktop)
+   ========================================================================== */
+
+.use-ilyes-split-forms {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 40px 24px;
+	background-color: var(--ui-login-bg);
+}
+
+.use-ilyes-auth-card {
+	width: 100%;
+	max-width: 440px;
+	background-color: var(--ui-login-card-bg);
+	border-radius: var(--ui-login-radius);
+	padding: 40px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+	border: 1px solid var(--ui-login-border);
+}
+
+.use-ilyes-mobile-brand {
+	display: none;
+	text-align: center;
+	margin-bottom: 24px;
+}
+
+.use-ilyes-mobile-brand img {
+	max-height: 40px;
+}
+
+/* Auth Tabs */
+.use-ilyes-auth-tabs {
+	display: flex;
+	gap: 8px;
+	background-color: var(--ui-login-input-bg);
+	padding: 4px;
+	border-radius: 10px;
+	margin-bottom: 28px;
+}
+
+.use-ilyes-tab-btn {
+	flex: 1;
+	background: none;
+	border: none;
+	padding: 10px 16px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ui-login-text-muted);
+	border-radius: 8px;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.use-ilyes-tab-btn.is-active {
+	background-color: var(--ui-login-card-bg);
+	color: var(--ui-login-brand);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* Field Groups & Inputs */
+.use-ilyes-field-group {
+	margin-bottom: 20px;
+}
+
+.use-ilyes-field-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 6px;
+}
+
+.use-ilyes-label {
+	display: block;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--ui-login-text);
+	margin-bottom: 6px;
+}
+
+.use-ilyes-forgot-link {
+	font-size: 12px;
+	color: var(--ui-login-brand);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.use-ilyes-forgot-link:hover {
+	text-decoration: underline;
+}
+
+.use-ilyes-input-wrap {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+.use-ilyes-field-icon {
+	position: absolute;
+	inset-inline-start: 14px;
+	color: var(--ui-login-text-muted);
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	pointer-events: none;
+}
+
+.use-ilyes-input {
+	width: 100%;
+	height: 46px;
+	padding: 0 14px 0 42px;
+	background-color: var(--ui-login-input-bg);
+	border: 1px solid var(--ui-login-border);
+	border-radius: 10px;
+	font-size: 14px;
+	color: var(--ui-login-text);
+	outline: none;
+	transition: all 0.2s ease;
+}
+
+[dir="rtl"] .use-ilyes-input {
+	padding: 0 42px 0 14px;
+}
+
+.use-ilyes-input:focus {
+	background-color: #ffffff;
+	border-color: var(--ui-login-brand);
+	box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
+}
+
+.use-ilyes-toggle-pass {
+	position: absolute;
+	inset-inline-end: 12px;
+	background: none;
+	border: none;
+	cursor: pointer;
+	color: var(--ui-login-text-muted);
+	padding: 4px;
+	display: flex;
+	align-items: center;
+}
+
+.use-ilyes-toggle-pass:hover {
+	color: var(--ui-login-text);
+}
+
+/* Checkbox */
+.use-ilyes-auth-options {
+	margin-bottom: 24px;
+}
+
+.use-ilyes-checkbox-label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	color: var(--ui-login-text-muted);
+	cursor: pointer;
+}
+
+/* Submit Button */
+.use-ilyes-auth-submit-btn {
+	width: 100%;
+	height: 48px;
+	background-color: var(--ui-login-brand);
+	color: #ffffff;
+	border: none;
+	border-radius: var(--ui-login-btn-radius);
+	font-size: 15px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+.use-ilyes-auth-submit-btn:hover {
+	background-color: var(--ui-login-brand-hover);
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25);
+}
+
+.use-ilyes-auth-submit-btn:active {
+	transform: translateY(0);
+}
+
+.use-ilyes-auth-submit-btn:disabled {
+	opacity: 0.7;
+	cursor: not-allowed;
+	transform: none;
+}
+
+/* Alerts */
+.use-ilyes-auth-alert {
+	padding: 12px 16px;
+	border-radius: 8px;
+	font-size: 13px;
+	margin-bottom: 20px;
+	line-height: 1.4;
+}
+
+.use-ilyes-auth-alert.use-ilyes-alert-error {
+	background-color: #fef2f2;
+	color: #dc2626;
+	border: 1px solid #fee2e2;
+}
+
+.use-ilyes-auth-alert.use-ilyes-alert-success {
+	background-color: #f0fdf4;
+	color: #16a34a;
+	border: 1px solid #dcfce7;
+}
+
+.use-ilyes-auth-alert.use-ilyes-alert-warning {
+	background-color: #fffbeb;
+	color: #d97706;
+	border: 1px solid #fef3c7;
+}
+
+/* Footer Notes */
+.use-ilyes-form-desc {
+	font-size: 13px;
+	color: var(--ui-login-text-muted);
+	margin-bottom: 20px;
+	line-height: 1.5;
+}
+
+.use-ilyes-form-footer-note {
+	text-align: center;
+	margin-top: 20px;
+	font-size: 13px;
+	color: var(--ui-login-text-muted);
+}
+
+.use-ilyes-form-footer-note a {
+	color: var(--ui-login-brand);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.use-ilyes-auth-bottom-nav {
+	margin-top: 28px;
+	padding-top: 20px;
+	border-top: 1px solid var(--ui-login-border);
+	text-align: center;
+}
+
+.use-ilyes-home-link {
+	font-size: 13px;
+	color: var(--ui-login-text-muted);
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	transition: color 0.2s ease;
+}
+
+.use-ilyes-home-link:hover {
+	color: var(--ui-login-brand);
+}
+
+/* Spinner */
+.use-ilyes-btn-spinner {
+	width: 18px;
+	height: 18px;
+	border: 2px solid rgba(255, 255, 255, 0.4);
+	border-top-color: #ffffff;
+	border-radius: 50%;
+	animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+	to { transform: rotate(360deg); }
+}
+
+/* Social Login Integration */
+.use-ilyes-social-login-container {
+	margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+	.use-ilyes-split-wrapper {
+		flex-direction: column;
+	}
+
+	.use-ilyes-split-media {
+		padding: 40px 24px;
+		min-height: 320px;
+		flex: none;
+	}
+
+	.use-ilyes-media-headline {
+		font-size: 26px;
+	}
+
+	.use-ilyes-media-desc {
+		font-size: 14px;
+		margin-bottom: 20px;
+	}
+
+	.use-ilyes-media-features {
+		display: none;
+	}
+
+	.use-ilyes-split-forms {
+		padding: 24px 16px;
+	}
+
+	.use-ilyes-auth-card {
+		padding: 28px 20px;
+		box-shadow: none;
+	}
+
+	.use-ilyes-mobile-brand {
+		display: block;
+	}
+}

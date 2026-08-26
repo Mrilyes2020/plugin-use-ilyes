@@ -1,0 +1,101 @@
+/**
+ * Use Ilyes — Frontend Styles
+ *
+ * @package UseIlyes
+ * @since   1.0.0
+ */
+
+.use-ilyes-card {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	padding: 20px;
+	margin: 20px 0;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+	transition: all 0.2s ease-in-out;
+}
+
+.use-ilyes-card:hover {
+	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.use-ilyes-card-header {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.use-ilyes-card-icon {
+	font-size: 24px;
+	width: 24px;
+	height: 24px;
+	color: #0284c7;
+}
+
+.use-ilyes-card-title {
+	margin: 0;
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: #1e293b;
+}
+
+.use-ilyes-card-desc {
+	color: #475569;
+	font-size: 0.95rem;
+	line-height: 1.6;
+	margin-bottom: 16px;
+}
+
+.use-ilyes-card-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	padding: 12px;
+	background: #f8fafc;
+	border-radius: 6px;
+	margin-bottom: 16px;
+	font-size: 0.9rem;
+	color: #334155;
+}
+
+.use-ilyes-meta-item strong {
+	margin-left: 4px;
+}
+
+.use-ilyes-join-btn {
+	display: inline-block;
+	background-color: #2563eb;
+	color: #ffffff !important;
+	padding: 10px 24px;
+	border-radius: 6px;
+	font-weight: 600;
+	text-decoration: none !important;
+	text-align: center;
+	transition: background-color 0.2s;
+}
+
+.use-ilyes-join-btn:hover {
+	background-color: #1d4ed8;
+}
+
+.use-ilyes-host-btn {
+	display: inline-block;
+	background-color: #0f172a;
+	color: #ffffff !important;
+	padding: 8px 18px;
+	border-radius: 6px;
+	font-size: 0.85rem;
+	text-decoration: none !important;
+}
+
+.use-ilyes-host-btn:hover {
+	background-color: #334155;
+}
+
+.use-ilyes-cards-grid,
+.use-ilyes-meetings-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	gap: 20px;
+}

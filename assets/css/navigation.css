@@ -1,0 +1,450 @@
+/**
+ * Advanced Navigation System Stylesheet (Side Panel & Mobile Bottom Bar).
+ *
+ * @package UseIlyes
+ * @since   1.4.0
+ */
+
+:root {
+	--ui-nav-primary: #0071e3;
+	--ui-nav-primary-hover: #0077ed;
+	--ui-nav-bg: #ffffff;
+	--ui-nav-bg-glass: rgba(255, 255, 255, 0.88);
+	--ui-nav-border: #e5e5ea;
+	--ui-nav-text: #1d1d1f;
+	--ui-nav-text-muted: #86868b;
+	--ui-nav-badge-bg: #ff3b30;
+	--ui-nav-badge-text: #ffffff;
+	--ui-nav-active-bg: #f2f2f7;
+	--ui-panel-width-collapsed: 68px;
+	--ui-panel-width-expanded: 260px;
+}
+
+/* Dark Mode Overrides */
+.bb-rl-dark-mode,
+body.dark-mode {
+	--ui-nav-bg: #1c1c1e;
+	--ui-nav-bg-glass: rgba(28, 28, 30, 0.88);
+	--ui-nav-border: #2c2c2e;
+	--ui-nav-text: #f5f5f7;
+	--ui-nav-text-muted: #98989d;
+	--ui-nav-active-bg: #2c2c2e;
+}
+
+/* ==========================================================================
+   1. Smart Collapsible Side Panel (Desktop / Tablet)
+   ========================================================================== */
+
+.use-ilyes-side-panel {
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	inset-inline-start: 0;
+	width: var(--ui-panel-width-collapsed);
+	background-color: var(--ui-nav-bg);
+	border-inline-end: 1px solid var(--ui-nav-border);
+	z-index: 99990;
+	transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s ease;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.use-ilyes-side-panel.is-expanded {
+	width: var(--ui-panel-width-expanded);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.use-ilyes-panel-inner {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	width: var(--ui-panel-width-expanded); /* ثابت داخل الحاوية المنزلقة */
+}
+
+/* Header & User Card */
+.use-ilyes-panel-header {
+	padding: 16px 14px;
+	border-bottom: 1px solid var(--ui-nav-border);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.use-ilyes-panel-user {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	text-decoration: none;
+	color: var(--ui-nav-text);
+	width: 100%;
+	overflow: hidden;
+}
+
+.use-ilyes-panel-avatar {
+	width: 40px;
+	height: 40px;
+	flex-shrink: 0;
+	border-radius: 50%;
+	overflow: hidden;
+	background-color: var(--ui-nav-active-bg);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.use-ilyes-panel-avatar img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.use-ilyes-guest-icon {
+	font-size: 24px;
+	color: var(--ui-nav-text-muted);
+}
+
+.use-ilyes-panel-user-info {
+	display: flex;
+	flex-direction: column;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+.use-ilyes-side-panel.is-expanded .use-ilyes-panel-user-info {
+	opacity: 1;
+}
+
+.use-ilyes-panel-username {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ui-nav-text);
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.use-ilyes-panel-userlink {
+	font-size: 11px;
+	color: var(--ui-nav-primary);
+}
+
+.use-ilyes-panel-close-btn {
+	display: none;
+	background: none;
+	border: none;
+	cursor: pointer;
+	color: var(--ui-nav-text-muted);
+	padding: 4px;
+}
+
+/* Nav Menu */
+.use-ilyes-panel-nav {
+	flex: 1;
+	overflow-y: auto;
+	overflow-x: hidden;
+	padding: 14px 8px;
+}
+
+.use-ilyes-panel-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.use-ilyes-panel-link {
+	display: flex;
+	align-items: center;
+	padding: 10px 12px;
+	border-radius: 10px;
+	text-decoration: none;
+	color: var(--ui-nav-text);
+	transition: all 0.2s ease;
+	position: relative;
+	white-space: nowrap;
+}
+
+.use-ilyes-panel-link:hover {
+	background-color: var(--ui-nav-active-bg);
+	color: var(--ui-nav-primary);
+}
+
+.use-ilyes-panel-item.is-active .use-ilyes-panel-link {
+	background-color: var(--ui-nav-active-bg);
+	color: var(--ui-nav-primary);
+	font-weight: 600;
+}
+
+.use-ilyes-panel-icon-wrap {
+	width: 24px;
+	height: 24px;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+	margin-inline-end: 14px;
+}
+
+.use-ilyes-panel-icon-wrap .dashicons {
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+}
+
+.use-ilyes-panel-label {
+	font-size: 14px;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	flex-grow: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.use-ilyes-side-panel.is-expanded .use-ilyes-panel-label {
+	opacity: 1;
+}
+
+/* Badges */
+.use-ilyes-badge-indicator {
+	position: absolute;
+	top: -4px;
+	inset-inline-end: -4px;
+	background-color: var(--ui-nav-badge-bg);
+	color: var(--ui-nav-badge-text);
+	font-size: 10px;
+	font-weight: 700;
+	border-radius: 10px;
+	min-width: 16px;
+	height: 16px;
+	padding: 0 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 2px solid var(--ui-nav-bg);
+}
+
+.use-ilyes-badge-count {
+	background-color: var(--ui-nav-badge-bg);
+	color: var(--ui-nav-badge-text);
+	font-size: 11px;
+	font-weight: 700;
+	border-radius: 12px;
+	padding: 2px 8px;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+.use-ilyes-side-panel.is-expanded .use-ilyes-badge-count {
+	opacity: 1;
+}
+
+.use-ilyes-side-panel.is-expanded .use-ilyes-badge-mini {
+	display: none;
+}
+
+/* Footer & Toggle Button */
+.use-ilyes-panel-footer {
+	padding: 12px 8px;
+	border-top: 1px solid var(--ui-nav-border);
+}
+
+.use-ilyes-panel-toggle-btn {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	padding: 10px 12px;
+	background: none;
+	border: none;
+	border-radius: 10px;
+	cursor: pointer;
+	color: var(--ui-nav-text-muted);
+	transition: all 0.2s ease;
+	white-space: nowrap;
+}
+
+.use-ilyes-panel-toggle-btn:hover {
+	background-color: var(--ui-nav-active-bg);
+	color: var(--ui-nav-text);
+}
+
+.use-ilyes-toggle-icon {
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+	flex-shrink: 0;
+	margin-inline-end: 14px;
+}
+
+.use-ilyes-toggle-text {
+	font-size: 13px;
+	font-weight: 500;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+.use-ilyes-side-panel.is-expanded .use-ilyes-toggle-text {
+	opacity: 1;
+}
+
+/* Backdrop */
+.use-ilyes-panel-backdrop {
+	display: none;
+	position: fixed;
+	inset: 0;
+	background-color: rgba(0, 0, 0, 0.4);
+	backdrop-filter: blur(4px);
+	z-index: 99985;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.use-ilyes-panel-backdrop.is-active {
+	display: block;
+	opacity: 1;
+}
+
+/* ==========================================================================
+   2. Mobile App-Style Bottom Bar
+   ========================================================================== */
+
+.use-ilyes-mobile-bottom-bar {
+	display: none; /* إخفاء افتراضي على الديسكتوب */
+}
+
+@media (max-width: 767px) {
+	/* إخفاء الشريط الجانبي في وضع الديسكتوب وتحويله إلى Drawer منزلق */
+	.use-ilyes-side-panel {
+		width: 280px !important;
+		transform: translateX(-100%);
+		box-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+	}
+
+	[dir="rtl"] .use-ilyes-side-panel {
+		transform: translateX(100%);
+	}
+
+	.use-ilyes-side-panel.is-drawer-open {
+		transform: translateX(0) !important;
+	}
+
+	.use-ilyes-panel-close-btn {
+		display: block;
+	}
+
+	.use-ilyes-panel-user-info,
+	.use-ilyes-panel-label,
+	.use-ilyes-toggle-text,
+	.use-ilyes-badge-count {
+		opacity: 1 !important;
+	}
+
+	.use-ilyes-badge-mini {
+		display: none !important;
+	}
+
+	/* شريط الهاتف السفلي */
+	.use-ilyes-mobile-bottom-bar {
+		display: block;
+		position: fixed;
+		bottom: 0;
+		inset-inline: 0;
+		background: var(--ui-nav-bg-glass);
+		backdrop-filter: blur(20px);
+		-webkit-backdrop-filter: blur(20px);
+		border-top: 1px solid var(--ui-nav-border);
+		z-index: 99980;
+		padding-bottom: env(safe-area-inset-bottom, 0px);
+		box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
+		transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.use-ilyes-mobile-bottom-bar.is-hidden {
+		transform: translateY(100%);
+	}
+
+	.use-ilyes-mobile-bar-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-around;
+		height: 56px;
+		margin: 0 auto;
+		max-width: 500px;
+	}
+
+	.use-ilyes-mobile-bar-item {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		text-decoration: none;
+		color: var(--ui-nav-text-muted);
+		flex: 1;
+		height: 100%;
+		transition: color 0.15s ease, transform 0.15s ease;
+		background: none;
+		border: none;
+		cursor: pointer;
+		padding: 0;
+	}
+
+	.use-ilyes-mobile-bar-item:active,
+	.use-ilyes-mobile-bar-item.is-active {
+		color: var(--ui-nav-primary);
+	}
+
+	.use-ilyes-mobile-bar-item.is-active .use-ilyes-mobile-icon-wrap {
+		transform: scale(1.1);
+	}
+
+	.use-ilyes-mobile-icon-wrap {
+		position: relative;
+		width: 24px;
+		height: 24px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 2px;
+		transition: transform 0.15s ease;
+	}
+
+	.use-ilyes-mobile-icon-wrap .dashicons {
+		font-size: 22px;
+		width: 22px;
+		height: 22px;
+	}
+
+	.use-ilyes-mobile-label {
+		font-size: 10px;
+		font-weight: 500;
+	}
+
+	.use-ilyes-mobile-badge {
+		position: absolute;
+		top: -4px;
+		inset-inline-end: -6px;
+		background-color: var(--ui-nav-badge-bg);
+		color: var(--ui-nav-badge-text);
+		font-size: 9px;
+		font-weight: 700;
+		border-radius: 10px;
+		min-width: 15px;
+		height: 15px;
+		padding: 0 3px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border: 2px solid var(--ui-nav-bg);
+	}
+
+	/* مسافة أمان لأسفل الصفحة لمنع حجب المحتوى */
+	body.use-ilyes-has-mobile-bar {
+		padding-bottom: calc(65px + env(safe-area-inset-bottom, 0px)) !important;
+	}
+}
